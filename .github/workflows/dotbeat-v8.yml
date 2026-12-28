@@ -1,0 +1,21 @@
+name: Build DotBeat V8
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v8
+      - run: rm -rf DotBeat-V8 && unzip -o dotbeat-v8.zip
+      - run: |
+          mkdir -p DotBeat-V8/app/libs
+          curl -fL -o DotBeat-V8/app/libs/glyph-matrix-sdk-2.0.aar https://github.com/Nothing-Developer-Programme/GlyphMatrix-Developer-Kit/raw/main/glyph-matrix-sdk-2.0.aar
+      - uses: actions/setup-java@v8
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v8
+        with: { gradle-version: '8.7' }
+      - run: gradle assembleDebug --no-daemon
+        working-directory: DotBeat-V8
+      - run: cp DotBeat-V8/app/build/outputs/apk/debug/app-debug.apk DotBeat-V8.apk
+      - uses: actions/upload-artifact@v8
+        with: { name: DotBeat-V8, path: DotBeat-V8.apk }
+        
