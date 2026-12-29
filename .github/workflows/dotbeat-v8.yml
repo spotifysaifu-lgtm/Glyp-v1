@@ -1,20 +1,21 @@
-name: Build DotBeat V9
+name: Build DotBeat V10
 on: [workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: rm -rf DotBeat-V8 && unzip -o dotbeat-v9.zip
+      - run: rm -rf DotBeat-V10 && unzip -o dotbeat-v10.zip
       - run: |
-          mkdir -p DotBeat-V9/app/libs
-          curl -fL -o DotBeat-V9/app/libs/glyph-matrix-sdk-2.0.aar https://github.com/Nothing-Developer-Programme/GlyphMatrix-Developer-Kit/raw/main/glyph-matrix-sdk-2.0.aar
+          mkdir -p DotBeat-V10/app/libs
+          curl -fL -o DotBeat-V10/app/libs/glyph-matrix-sdk-2.0.aar https://github.com/Nothing-Developer-Programme/GlyphMatrix-Developer-Kit/raw/main/glyph-matrix-sdk-2.0.aar
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
       - run: gradle assembleDebug --no-daemon
-        working-directory: DotBeat-V9
-      - run: cp DotBeat-V8/app/build/outputs/apk/debug/app-debug.apk DotBeat-V9.apk
+        working-directory: DotBeat-V10
+      - run: cp DotBeat-V10/app/build/outputs/apk/debug/app-debug.apk DotBeat-V10.apk
       - uses: actions/upload-artifact@v4
-        with: { name: DotBeat-V9, path: DotBeat-V9.apk }
+        with: { name: DotBeat-V10, path: DotBeat-V10.apk }
+        
